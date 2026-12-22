@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # Project documentation sites. Dependabot opens one pull request per project when its default
+  # branch moves. The Netlify deploy preview builds the whole site; open the project in it, then merge.
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: chore

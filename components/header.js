@@ -1,49 +1,45 @@
-import React, {Component} from 'react';
-import classNames from 'classnames';
+import React, {useEffect, useState} from 'react';
+import Head from '@docusaurus/Head';
+import Link from '@docusaurus/Link';
+import {useLocation} from '@docusaurus/router';
 
-import Menu from './menu';
-import Links from './links';
 import links from '../content/links.yaml';
 
-export default class Header extends Component {
-  state = {
-    isMenuOpen: false
-  };
-  toggleMenu = menuState => {
-    this.setState({isMenuOpen: menuState});
-  };
+export default function Header() {
+  const {pathname} = useLocation();
+  const currentPath = pathname.replace(/\/+$/, '') || '/';
+  const [isOpen, setIsOpen] = useState(false);
 
-  render() {
-    const {isMenuOpen} = this.state;
-    return (
-      <header
-        className={classNames({
-          'site-header': true,
-          open: isMenuOpen,
-          [this.props.page]: true
-        })}
-      >
-        <div className="f container ph2">
-          {links.map(({navigation: {type, items}}, idx) => {
-            switch (type) {
-              case 'MENU':
-                return (
-                  <Menu
-                    key={idx}
-                    isMenuOpen={isMenuOpen}
-                    items={items}
-                    page={this.props.page}
-                    toggleMenu={this.toggleMenu}
-                  />
-                );
-              case 'LINKS':
-                return <Links key={idx} items={items} page={this.props.page} />;
-              default:
-                return null;
-            }
-          })}
-        </div>
-      </header>
-    );
-  }
+  useEffect(() => setIsOpen(false), [pathname]);
+
+  return (
+    <header className="site-header on-field">
+      <Head>
+        {/* Lets color fields run under a notch or side toolbar; `.wrap` keeps content clear of them. */}
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+      </Head>
+      <div className="wrap">
+        <Link to="/" className="wordmark">
+          <img src="/images/logos/visgl-icon-on-dark.svg" alt="" width={30} height={24} />
+          vis.gl
+        </Link>
+        <button
+          type="button"
+          className="site-nav-toggle"
+          aria-expanded={isOpen}
+          aria-controls="site-nav"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          {isOpen ? 'Close' : 'Menu'}
+        </button>
+        <nav id="site-nav" aria-label="Main" className={isOpen ? 'site-nav open' : 'site-nav'}>
+          {links.navigation.map(({label, route}) => (
+            <Link key={route} to={route} aria-current={route === currentPath ? 'page' : undefined}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
 }

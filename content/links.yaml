@@ -1,48 +1,21 @@
-- navigation:
-    type: MENU
-    title: Frameworks
-    items:
-      - item:
-          active: true
-          label: vis.gl
-          url: https://vis.gl
-      - item:
-          label: deck.gl
-          url: https://deck.gl
-      - item:
-          label: luma.gl
-          url: https://luma.gl
-      - item:
-          label: loaders.gl
-          url: https://loaders.gl
-      - item:
-          label: math.gl
-          url: https://vis.gl/math.gl/
-      - item:
-          label: react-map-gl
-          url: https://visgl.github.io/react-map-gl/
-      - item:
-          label: react-google-maps
-          url: https://vis.gl/react-google-maps/
-- navigation:
-    type: LINKS
-    title: Navigation
-    items:
-      - item:
-          label: Home
-          route: /
-      - item:
-          label: Frameworks
-          route: /frameworks
-      - item:
-          label: Showcases
-          route: /showcases
-      - item:
-          label: Release history
-          route: /history
-      - item:
-          label: News
-          route: /news
-      - item:
-          label: Blog
-          route: /blog
+navigation:
+  - {label: Frameworks, route: /frameworks}
+  - {label: Showcases, route: /showcases}
+  - {label: Release history, route: /history}
+  - {label: News, route: /news}
+  - {label: Blog, route: /blog}
+
+frameworks:
+  - {label: deck.gl, url: https://deck.gl}
+  - {label: luma.gl, url: https://luma.gl}
+  - {label: loaders.gl, url: https://loaders.gl}
+  - {label: math.gl, url: https://vis.gl/math.gl/}
+  - {label: react-map-gl, url: https://vis.gl/react-map-gl/}
+  - {label: react-google-maps, url: https://vis.gl/react-google-maps/}
+  - {label: deck.gl-community, url: https://vis.gl/deck.gl-community/}
+  - {label: tangram.gl, url: https://vis.gl/tangram.gl/}
+
+community:
+  - {label: GitHub, url: https://github.com/visgl}
+  - {label: Open Visualization, url: https://www.openvisualization.org/}
+  - {label: OpenJS Foundation, url: https://openjsf.org/}

@@ -3,6 +3,8 @@ import {cp, mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
+import {appendProjectIndex, findBrokenLinks, removeDuplicatedMountPath} from './llms-docs.mjs';
+
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function resolveInside(parentDirectory, childPath, description) {
@@ -113,7 +115,22 @@ export async function assembleProjectSites({rootDirectory = repositoryRoot, site
       await writeFile(path.join(destinationDirectory, 'robots.txt'), site.robotsTxt);
     }
 
-    console.log(`Mounted ${name} at ${mountPath}`);
+    const repairedFiles = await removeDuplicatedMountPath(destinationDirectory, mountPath);
+    console.log(
+      `Mounted ${name} at ${mountPath}` +
+        (repairedFiles ? ` (repaired links in ${repairedFiles} Markdown files)` : '')
+    );
+  }
+
+  await appendProjectIndex(outputDirectory, preparedSites);
+
+  // Links that authors got wrong belong upstream, so they are reported here without blocking a deploy.
+  const brokenLinks = await findBrokenLinks(outputDirectory);
+  if (brokenLinks.length) {
+    console.warn(`${brokenLinks.length} broken vis.gl links in the Markdown docs:`);
+    for (const {file, link} of brokenLinks) {
+      console.warn(`  ${file} -> ${link}`);
+    }
   }
 }
 

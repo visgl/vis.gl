@@ -2,6 +2,7 @@
   "sites": [
     {
       "name": "math.gl",
+      "description": "3D and geospatial math.",
       "mountPath": "/math.gl",
       "source": "projects/math.gl/website/build",
       "robotsTxt": "User-agent: *\nDisallow: /\n",
@@ -29,6 +30,7 @@
     },
     {
       "name": "probe.gl",
+      "description": "Logging, instrumentation, benchmarking and test utilities.",
       "mountPath": "/probe.gl",
       "source": "projects/probe.gl/website/build",
       "robotsTxt": "User-agent: *\nDisallow: /\n",
@@ -61,6 +63,7 @@
     },
     {
       "name": "deck.gl-community",
+      "description": "Community layers, basemaps and add-ons for deck.gl.",
       "mountPath": "/deck.gl-community",
       "source": "projects/deck.gl-community/website/build",
       "robotsTxt": "User-agent: *\nDisallow: /\n",
@@ -93,6 +96,7 @@
     },
     {
       "name": "tangram.gl",
+      "description": "Tangram rendering and deck.gl basemap integration.",
       "mountPath": "/tangram.gl",
       "source": "projects/tangram.gl/website/build",
       "robotsTxt": "User-agent: *\nDisallow: /\n",
@@ -115,6 +119,7 @@
     },
     {
       "name": "react-map-gl",
+      "description": "React components for Mapbox GL JS and MapLibre GL JS.",
       "mountPath": "/react-map-gl",
       "source": "projects/react-map-gl/website/build",
       "robotsTxt": "User-agent: *\nDisallow: /\n",
@@ -122,6 +127,11 @@
         {
           "command": "git",
           "args": ["submodule", "update", "--init", "--recursive", "--", "projects/react-map-gl"]
+        },
+        {
+          "cwd": "projects/react-map-gl",
+          "command": "yarn",
+          "args": ["install", "--immutable"]
         },
         {
           "cwd": "projects/react-map-gl/website",
@@ -137,6 +147,7 @@
     },
     {
       "name": "dev-tools",
+      "description": "Shared tools for building, testing and publishing vis.gl projects.",
       "mountPath": "/dev-tools",
       "source": "projects/dev-tools/website/build",
       "robotsTxt": "User-agent: *\nDisallow: /\n",
@@ -159,6 +170,7 @@
     },
     {
       "name": "react-google-maps",
+      "description": "React components and hooks for the Google Maps JavaScript API.",
       "mountPath": "/react-google-maps",
       "source": "projects/react-google-maps/website/build",
       "robotsTxt": "User-agent: *\nDisallow: /\n",
@@ -188,6 +200,7 @@
     },
     {
       "name": "mjolnir.js",
+      "description": "Gesture recognition for mouse, touch, keyboard and pointer events.",
       "mountPath": "/mjolnir.js",
       "source": "projects/mjolnir.js/website/build",
       "robotsTxt": "User-agent: *\nDisallow: /\n",

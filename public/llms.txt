@@ -1,0 +1,16 @@
+# vis.gl
+
+> Open source suite of composable frameworks for GPU-powered geospatial visualization, hosted by the OpenJS Foundation. Each framework works on its own or together with deck.gl.
+
+Links to an llms.txt index that framework's documentation for AI tools. Other links go to its website.
+
+## Frameworks
+
+- [deck.gl](https://deck.gl/llms.txt): High-performance visualization layers for large-scale geospatial data.
+- [luma.gl](https://luma.gl/llms.txt): WebGPU and WebGL2 tools for visualization and GPU computing.
+- [loaders.gl](https://loaders.gl/llms.txt): Loaders for geospatial, 3D, tabular and imagery data.
+- [kepler.gl](https://docs.kepler.gl/llms.txt): Geospatial analysis application and framework for large data sets.
+- [pydeck](https://pydeck.gl): Python bindings for deck.gl, for use in Jupyter notebooks.
+- [hubble.gl](https://hubble.gl): Animation and video capture for deck.gl and kepler.gl.
+- [flowmap.gl](https://flowmap.gl/): Flow map layer for deck.gl, for movement between places.
+- [SQLRooms](https://sqlrooms.org/llms.txt): React toolkit for analytics apps powered by DuckDB.

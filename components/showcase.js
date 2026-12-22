@@ -1,36 +1,22 @@
 import React from 'react';
-import LinkWithArrow from './link-with-arrow';
+import Thumbnail from './thumbnail';
 
-const Showcase = ({showcases}) => (
-  <div id="showcase">
-    <div className="section-title section-title--no-logo">
-      <h3>Application Showcase</h3>
-      <p>Our frameworks work together to enable world-class user experiences.</p>
-    </div>
-    <div className="cases">
-      {showcases.map(showcase => (
-        <Case key={showcase.name} {...showcase} image={showcase.image} />
-      ))}
-    </div>
-  </div>
-);
-
-function Case({description, image, label, name, url}) {
+export default function Showcase({showcases}) {
   return (
-    <div className="case">
-      <div className="frame">
-        <div className="browser-bar">
-          <div className="browser-bar-button" />
-          <div className="browser-bar-button" />
-          <div className="browser-bar-button" />
-        </div>
-        <img alt={name} src={image} width={590} height={369} />
+    <main className="wrap page">
+      <div className="page-intro">
+        <h1>Showcases</h1>
+        <p>Applications built with the vis.gl frameworks.</p>
       </div>
-      <h1>{name}</h1>
-      <p className="description">{description}</p>
-      <LinkWithArrow url={url} label={label} />
-    </div>
+      <div className="card-grid" style={{'--columns': 2}}>
+        {showcases.map(({name, description, image, url}) => (
+          <a key={name} className="project-card" href={url}>
+            <Thumbnail src={image} />
+            <h3>{name}</h3>
+            <p>{description}</p>
+          </a>
+        ))}
+      </div>
+    </main>
   );
 }
-
-export default Showcase;

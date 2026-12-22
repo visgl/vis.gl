@@ -20,21 +20,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
     "@luma.gl/core": "~9.4.2",
     "@luma.gl/engine": "~9.4.2",
     "@luma.gl/shadertools": "~9.4.2",
     "@luma.gl/webgl": "~9.4.2",
-    "classnames": "^2.5.1",
-    "markdown-it": "^15.0.1",
     "math.gl": "^2.3.0",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
   "devDependencies": {
     "@babel/core": "^8.0.1",
-    "@types/markdown-it": "^14.2.0",
     "@types/node": "^22.20.1",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.5",

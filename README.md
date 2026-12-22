@@ -22,6 +22,8 @@ Open <http://localhost:3000>. Run the complete validation suite with:
 yarn check
 ```
 
+See [`dev-docs/DESIGN.md`](dev-docs/DESIGN.md) before changing how pages look.
+
 ## Static deployment
 
 `yarn build` exports the main website to `out/`. Netlify publishes that directory whenever the
@@ -29,55 +31,31 @@ default branch is updated.
 
 ### Project documentation
 
-The static export can also host documentation built by another vis.gl project. Entries in
-`project-sites.json` may optionally build a project, then copy its static output into a path under
-`out/`.
+The site also hosts documentation built by other vis.gl projects. Each project in
+[`project-sites.json`](project-sites.json) is a Git submodule under `projects/`, pinned to a commit.
+`yarn build` installs and builds each one with its configuration from `project-site-configs/`, then
+copies the result to its mount path, for example `/math.gl`.
 
-math.gl, probe.gl, deck.gl-community, tangram.gl, dev-tools, and react-google-maps are included as pinned Git submodules under `projects/`.
-Each project installs its own dependencies, builds its Docusaurus website with a canonical vis.gl
-URL, and mounts the result under `/math.gl`, `/probe.gl`, `/deck.gl-community`, `/tangram.gl`,
-`/dev-tools`, or `/react-google-maps`.
+#### Publishing project updates
 
-```json
-{
-  "sites": [
-    {
-      "name": "math.gl",
-      "mountPath": "/math.gl",
-      "source": "projects/math.gl/website/build",
-      "build": [
-        {
-          "command": "git",
-          "args": ["submodule", "update", "--init", "--recursive", "--", "projects/math.gl"]
-        },
-        {
-          "cwd": "projects/math.gl",
-          "command": "yarn",
-          "args": ["install", "--immutable"]
-        },
-        {
-          "cwd": "projects/math.gl/website",
-          "command": "yarn",
-          "args": ["docusaurus", "build", "--config", "../../../project-site-configs/math.gl.mjs"]
-        }
-      ]
-    }
-  ]
-}
-```
+1. A change merges to the default branch of a project, such as math.gl.
+2. Within a day, Dependabot opens a pull request here that moves that project's pin
+   ([`.github/dependabot.yml`](.github/dependabot.yml)). Each project gets its own pull request, so one
+   that fails to build does not hold back the others.
+3. Netlify builds the whole site with the new pin and links a deploy preview.
+4. A maintainer checks the preview and merges. Netlify deploys the default branch.
 
-The `probe.gl` entry follows the same pattern and additionally installs the website workspace
-before building it, since the probe.gl monorepo keeps the website lockfile separate.
+To publish sooner, open **Insights > Dependency graph > Dependabot** and select **Check for updates**.
+To move a pin by hand, follow [`AGENTS.md`](AGENTS.md).
 
-The `deck.gl-community` entry follows the same pattern as `probe.gl`: the monorepo and its website
-have separate lockfiles, and the website is built with a mount-specific Docusaurus configuration.
+#### Documentation for AI tools
 
-The `tangram.gl` entry follows the same pattern and mounts its documentation at `/tangram.gl`.
+[`public/llms.txt`](public/llms.txt) lists the frameworks for AI tools, and the build adds the mounted
+projects. Projects that generate Markdown pages have their links repaired and checked during the
+build. Links that are still broken are listed at the end of the build log; fix them in the project's
+own repository.
 
-The `react-google-maps` entry uses the upstream npm lockfile and builds its documentation and
-examples with a mount-specific Docusaurus configuration. Deployments can provide
-`GOOGLE_MAPS_API_KEY` to enable the interactive map examples; the build uses a placeholder when
-no key is configured.
+`react-google-maps` uses a placeholder API key unless the deployment sets `GOOGLE_MAPS_API_KEY`.
 
 ### Future unified documentation navigation
 

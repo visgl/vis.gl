@@ -138,6 +138,8 @@ class Hero extends Component {
 
   componentDidMount() {
     this._unmounted = false;
+    // Visitors who ask for less motion get the plain color field.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     this.setState({isMounted: true}, () => {
       if ('IntersectionObserver' in window && this._canvas.current) {
         this._observer = new IntersectionObserver(([entry]) => {
@@ -202,40 +204,15 @@ class Hero extends Component {
 
   render() {
     return (
-      <div id="hero">
+      <div id="hero" className="on-field">
         {isBrowser && this.state.isMounted ? (
-          <canvas
-            ref={this._canvas}
-            id="lumagl-canvas"
-            aria-hidden="true"
-            style={{
-              position: 'absolute',
-              height: '450px',
-              top: 0,
-              width: '100vw',
-              background: 'transparent'
-            }}
-          />
+          <canvas ref={this._canvas} aria-hidden="true" />
         ) : null}
-        <div
-          style={{
-            position: 'absolute',
-            height: '450px',
-            top: 0,
-            width: '100vw',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center'
-          }}
-        >
-          <div className="main">
-            {'Open source tools for '}
-            <em>big data</em>
-            {' loading, compute and visualization'}
-          </div>
-          <div className="secondary">
-            Composable frameworks for maps, graphics, and data.
-          </div>
+        <div className="wrap">
+          <h1>
+            Open source tools for <em>big data</em> loading, compute and visualization
+          </h1>
+          <p>Composable frameworks for maps, graphics, and data.</p>
         </div>
       </div>
     );
