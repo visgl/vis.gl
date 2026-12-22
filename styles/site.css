@@ -1,0 +1,557 @@
+/*
+ * Design tokens. Every page uses three text sizes (display, title, body) plus fine print; tell lines
+ * of the same size apart with weight and color. See dev-docs/DESIGN.md.
+ */
+:root {
+  --font-sans:
+    'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --text-display: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  --text-title: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  --text-body: 1.0625rem;
+  --text-fine: 0.875rem;
+
+  --color-field: #100a29;
+  --color-ink: #18181b;
+  --color-ink-muted: #5c5c63;
+  --color-paper: #ffffff;
+  --color-tile: #f4f4f5;
+  --color-hairline: #e4e4e7;
+  --color-accent: #d0021b;
+  --color-on-field: #f4f4f5;
+  --color-on-field-muted: #b5b3c0;
+  /* The brand red is only 3:1 on the indigo field, so text there uses a lighter red. */
+  --color-accent-on-field: #ff6b78;
+
+  --page-width: 1120px;
+  --gutter: 24px;
+  --section-gap: clamp(64px, 9vw, 112px);
+  --radius: 10px;
+
+  --ifm-font-family-base: var(--font-sans);
+  --ifm-heading-font-family: var(--font-sans);
+  --ifm-heading-font-weight: 500;
+  --ifm-font-color-base: var(--color-ink);
+  --ifm-heading-color: var(--color-ink);
+  --ifm-link-color: var(--color-accent);
+  --ifm-link-hover-color: var(--color-accent);
+  --ifm-color-primary: var(--color-accent);
+  --ifm-background-color: var(--color-paper);
+}
+
+body {
+  font-size: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-display);
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: var(--text-title);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.on-field :focus-visible {
+  outline-color: var(--color-accent-on-field);
+}
+
+.muted {
+  color: var(--color-ink-muted);
+}
+
+/* Extends the area a finger can hit without moving the text. */
+.tap-target {
+  position: relative;
+}
+
+.tap-target::after {
+  position: absolute;
+  inset: -10px -8px;
+  content: '';
+}
+
+/* Layout */
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--page-width) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+}
+
+.page {
+  padding-top: clamp(48px, 7vw, 88px);
+  padding-bottom: var(--section-gap);
+}
+
+.page-intro {
+  display: grid;
+  gap: 20px;
+  max-width: 720px;
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+.section {
+  margin-top: var(--section-gap);
+}
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 28px;
+}
+
+/* A title in a side column, content beside it. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 24px 48px;
+}
+
+.split > * {
+  min-width: 0;
+}
+
+.stack {
+  display: grid;
+  gap: 32px;
+}
+
+/* Header */
+
+.site-header {
+  background: var(--color-field);
+  color: var(--color-on-field);
+}
+
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--color-on-field);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.wordmark:hover {
+  color: var(--color-on-field);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  gap: 32px;
+}
+
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-on-field-muted);
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current='page'] {
+  color: var(--color-on-field);
+}
+
+.site-nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent-on-field);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.5em;
+}
+
+.site-nav-toggle {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Hero */
+
+#hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: clamp(400px, 60vh, 600px);
+  padding: 72px 0;
+  background: var(--color-field);
+  color: var(--color-on-field);
+}
+
+#hero canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#hero .wrap {
+  position: relative;
+}
+
+#hero h1 {
+  max-width: 16em;
+  color: inherit;
+}
+
+#hero h1 em {
+  color: var(--color-accent-on-field);
+  font-style: normal;
+}
+
+#hero p {
+  margin-top: 20px;
+}
+
+/* Framework cards */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  gap: 40px 24px;
+}
+
+.card-grid + .card-grid {
+  margin-top: 56px;
+}
+
+.project-card {
+  display: block;
+  color: inherit;
+}
+
+.project-card:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-card h3 {
+  margin-top: 16px;
+}
+
+.project-card:hover h3,
+.entry-link:hover {
+  color: var(--color-accent);
+}
+
+.thumbnail {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius);
+  background: var(--color-tile);
+  object-fit: cover;
+}
+
+/* Diagrams and marks keep their proportions; multiply drops their white background into the tile. */
+.thumbnail-frame {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-tile);
+}
+
+.thumbnail-frame .thumbnail {
+  padding: 12%;
+  border-radius: 0;
+  background: none;
+  mix-blend-mode: multiply;
+  object-fit: contain;
+}
+
+/* Rows with a picture: frameworks, news and blog */
+
+.entries {
+  display: grid;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(112px, 26vw, 240px) minmax(0, 1fr);
+  gap: 16px clamp(16px, 3vw, 32px);
+  align-items: center;
+}
+
+.entry p {
+  max-width: 65ch;
+}
+
+/* The title's link covers its whole row, picture included. */
+.entry-link::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.entry-link,
+.entry-link:hover {
+  color: var(--color-ink);
+}
+
+/* Logos */
+
+.logo-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 48px;
+  margin-top: 32px;
+}
+
+.logo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  margin-top: 12px;
+}
+
+.logo-row a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.logo-row img {
+  display: block;
+}
+
+/* The Uber file has wide white margins that would push it off the text edge. */
+.logo-row img[src*='uber'] {
+  object-fit: cover;
+}
+
+/* Release history */
+
+.timeline {
+  display: grid;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline ul {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline time {
+  margin-left: 0.5em;
+  color: var(--color-ink-muted);
+  font-weight: 400;
+}
+
+/* Footer */
+
+.site-footer {
+  padding: 64px 0;
+  background: var(--color-field);
+  color: var(--color-on-field-muted);
+}
+
+.site-footer a {
+  color: var(--color-on-field);
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  gap: 40px 48px;
+}
+
+.footer-columns h2 {
+  margin-bottom: 8px;
+  color: var(--color-on-field-muted);
+  font-size: var(--text-body);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.footer-columns ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-columns .two-up {
+  columns: 2;
+  column-gap: 24px;
+}
+
+.footer-columns li a {
+  display: inline-block;
+  padding: 9px 0;
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px 48px;
+  margin-top: 56px;
+  font-size: var(--text-fine);
+}
+
+.footer-legal p {
+  flex: 1 1 420px;
+  max-width: 80ch;
+}
+
+.footer-legal p a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer-legal .logo-row {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .footer-columns > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-nav-toggle {
+    display: block;
+  }
+
+  .site-nav {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    padding-bottom: 16px;
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .footer-columns .two-up {
+    columns: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Secondary frameworks stay compact on phones: picture beside text. */
+  .card-grid.compact .project-card {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+  }
+
+  .card-grid.compact {
+    gap: 24px;
+  }
+
+  .card-grid.compact h3 {
+    margin-top: 0;
+  }
+
+  .entry {
+    align-items: start;
+  }
+
+  /* Paragraphs too long for a narrow column go under the picture and title. */
+  .long-text .entry {
+    align-items: center;
+  }
+
+  .long-text .entry > div {
+    display: contents;
+  }
+
+  .long-text .entry p {
+    grid-column: 1 / -1;
+  }
+
+  .footer-columns {
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 40px 24px;
+  }
+}

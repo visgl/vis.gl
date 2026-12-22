@@ -1,5 +1,5 @@
 frameworkGroups:
-  - title:
+  - title: Frameworks
     description: >
       The vis.gl frameworks support GPU-powered geospatial visualization and analytics on the web. Each framework can be used independently or combined through shared conventions.
       Frameworks provide composable modules such as loaders, visualization layers, and math utilities that developers can cherry-pick and combine for their applications.
@@ -17,8 +17,8 @@ frameworkGroups:
         url: https://deck.gl
         image: /images/frameworks/deck.png
         description: >
-          Providing high-performance, GPU-powered visualization layers for
-          large scale geospatial data.
+          High-performance, GPU-powered visualization layers for
+          large-scale geospatial data.
           deck.gl is the cornerstone of the vis.gl framework suite.
           A selection of submodules provide layers for various geospatial and 3D 
           use cases.
@@ -43,8 +43,7 @@ frameworkGroups:
         url: https://luma.gl
         image: /images/frameworks/luma.png
         description: >
-          A high-performance WebGL library for high-performance visualization
-          and GPU computation.
+          WebGPU and WebGL2 tools for high-performance visualization and GPU computation.
 
       - name: hubble.gl
         url: https://hubble.gl
@@ -53,10 +52,10 @@ frameworkGroups:
           A powerful animation and video capture solution for deck.gl and kepler.gl visualizations.
 
       - name: react-map-gl
-        url: https://visgl.github.io/react-map-gl
+        url: https://vis.gl/react-map-gl/
         image: /images/frameworks/react-map-gl.png
         description: >
-          A React wrapper for Mapbox GL JS that integrates with deck.gl.
+          React components for Mapbox GL JS and MapLibre GL JS that integrate with deck.gl.
 
       - name: react-google-maps
         url: https://vis.gl/react-google-maps/
@@ -94,6 +93,12 @@ frameworkGroups:
         description: >
           Unofficial layers, basemaps, add-on modules for deck.gl including high-performance feature editing layers for deck.gl.
 
+      - name: tangram.gl
+        url: https://vis.gl/tangram.gl/
+        image: /images/frameworks/tangram.png
+        description: >
+          Experimental Tangram scene rendering and deck.gl basemap integration.
+
       - name: SQLRooms
         url: https://sqlrooms.org
         image: /images/frameworks/sqlrooms.webp
@@ -102,7 +107,7 @@ frameworkGroups:
           analytics apps with DuckDB, modular UI components, and integrations for
           popular data visualization libraries.
 
-  - title: Related Frameworks
+  - title: Related frameworks
     description: >
       In addition to the core frameworks, the vis.gl framework suite integrates with a number of related open source frameworks that are not under open governance.
 

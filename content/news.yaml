@@ -46,7 +46,7 @@
 - publication: Uber Engineering Blog
   date: Aug 28, 2017
   title: Engineering Uber’s Self-Driving Car Visualization Platform for the Web
-  url: https://eng.uber.com/atg-dataviz/
+  url: https://web.archive.org/web/20220523041804/https://eng.uber.com/atg-dataviz/
   image: /images/news/atgdataviz.png
 - publication: Meetup
   date: Aug 31, 2017
@@ -59,7 +59,7 @@
   url: https://techcrunch.com/2017/04/06/ubers-open-source-data-visualization-tool-now-goes-beyond-maps/
   image: /images/news/opensource.png
 - publication: Techcrunch
-  date: Jan 29, 2017
+  date: Jun 29, 2017
   title: Uber crosses the 5 billion trip milestone amid ongoing issues
   url: https://techcrunch.com/2017/06/29/uber-crosses-the-5-billion-trip-milestone-amid-ongoing-issues/
   image: /images/news/5billion.png
@@ -86,7 +86,7 @@
 - publication: Uber Engineering Blog
   date: Nov 10, 2016
   title: Visualize Data Sets on the Web with Uber Engineering’s deck.gl Framework
-  url: https://eng.uber.com/deck-gl-framework/
+  url: https://web.archive.org/web/20191018045616/https://eng.uber.com/deck-gl-framework/
   image: /images/news/deckgl.png
 - publication: Scale Conference
   date: Sep 2, 2016

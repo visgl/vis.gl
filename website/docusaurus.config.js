@@ -6,14 +6,26 @@ const config = {
   tagline: 'Open source tools for geospatial visualization',
   url: 'https://vis.gl',
   baseUrl: '/',
-  favicon: '/favicon.png',
+  favicon: '/favicon.svg',
+  headTags: [
+    // For browsers that do not draw SVG favicons.
+    {tagName: 'link', attributes: {rel: 'alternate icon', type: 'image/png', href: '/favicon.png'}}
+  ],
   organizationName: 'visgl',
   projectName: 'vis.gl',
   trailingSlash: false,
   onBrokenLinks: 'warn',
   markdown: {hooks: {onBrokenMarkdownLinks: 'warn'}},
   future: {
-    v4: true,
+    // Opt into v4 except cascade layers: the production build polyfills them with :not(#\\#)
+    // selectors that outrank the site's own styles.
+    v4: {
+      removeLegacyPostBuildHeadAttribute: true,
+      siteStorageNamespacing: true,
+      fasterByDefault: true,
+      mdx1CompatDisabledByDefault: true,
+      useCssCascadeLayers: false
+    },
     faster: true
   },
   staticDirectories: ['static', '../public'],
@@ -27,14 +39,14 @@ const config = {
         theme: {
           customCss: [
             path.resolve(__dirname, '../styles/fonts.css'),
-            path.resolve(__dirname, '../styles/globals.css'),
-            path.resolve(__dirname, '../styles/layout.css')
+            path.resolve(__dirname, '../styles/site.css')
           ]
         }
       }
     ]
   ],
   themeConfig: {
+    colorMode: {defaultMode: 'light', disableSwitch: true, respectPrefersColorScheme: false},
     navbar: {hideOnScroll: false},
     metadata: [
       {name: 'description', content: 'Open source tools for geospatial visualization'},
