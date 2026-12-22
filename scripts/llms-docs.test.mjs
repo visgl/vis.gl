@@ -61,3 +61,12 @@ test('reports missing pages and ignores code, external links and clean URLs', as
     {file: 'math.gl/docs.md', link: 'https://vis.gl/math.gl/docs/b.md'}
   ]);
 });
+
+test('reports links that cannot be decoded instead of throwing', async t => {
+  const directory = await makeOutput(t, {
+    'math.gl/docs.md': '[bad](https://vis.gl/math.gl/docs/100%)'
+  });
+  assert.deepEqual(await findBrokenLinks(directory), [
+    {file: 'math.gl/docs.md', link: 'https://vis.gl/math.gl/docs/100%'}
+  ]);
+});

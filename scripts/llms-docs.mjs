@@ -59,6 +59,15 @@ export async function appendProjectIndex(outputDirectory, sites) {
   await writeFile(indexPath, `${index.trimEnd()}\n${lines.join('\n')}\n`);
 }
 
+/** Returns the output path a vis.gl link points to, or null if the link cannot be decoded. */
+function getLinkTarget(outputDirectory, link) {
+  try {
+    return path.join(outputDirectory, decodeURIComponent(new URL(link).pathname));
+  } catch {
+    return null;
+  }
+}
+
 /** Finds links from the Markdown docs to vis.gl pages that are not in the assembled output. */
 export async function findBrokenLinks(outputDirectory) {
   const brokenLinks = [];
@@ -69,8 +78,10 @@ export async function findBrokenLinks(outputDirectory) {
     const links = new Set([...prose.matchAll(/\]\((https:\/\/vis\.gl\/[^)\s]*)/g)].map(m => m[1]));
 
     for (const link of links) {
-      const target = path.join(outputDirectory, decodeURIComponent(new URL(link).pathname));
-      const candidates = [target, `${target}.html`, path.join(target, 'index.html')];
+      const target = getLinkTarget(outputDirectory, link);
+      const candidates = target
+        ? [target, `${target}.html`, path.join(target, 'index.html')]
+        : [];
       const matches = await Promise.all(candidates.map(isFile));
       if (!matches.includes(true)) {
         brokenLinks.push({file: path.relative(outputDirectory, file), link});
