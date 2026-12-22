@@ -345,8 +345,7 @@ a:hover {
   content: '';
 }
 
-.entry-link,
-.entry-link:hover {
+.entry-link {
   color: var(--color-ink);
 }
 

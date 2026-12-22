@@ -62,7 +62,9 @@ export async function appendProjectIndex(outputDirectory, sites) {
 /** Returns the output path a vis.gl link points to, or null if the link cannot be decoded. */
 function getLinkTarget(outputDirectory, link) {
   try {
-    return path.join(outputDirectory, decodeURIComponent(new URL(link).pathname));
+    return path
+      .join(outputDirectory, decodeURIComponent(new URL(link).pathname))
+      .replace(/\/$/, '');
   } catch {
     return null;
   }
@@ -79,9 +81,7 @@ export async function findBrokenLinks(outputDirectory) {
 
     for (const link of links) {
       const target = getLinkTarget(outputDirectory, link);
-      const candidates = target
-        ? [target, `${target}.html`, path.join(target, 'index.html')]
-        : [];
+      const candidates = target ? [target, `${target}.html`, path.join(target, 'index.html')] : [];
       const matches = await Promise.all(candidates.map(isFile));
       if (!matches.includes(true)) {
         brokenLinks.push({file: path.relative(outputDirectory, file), link});

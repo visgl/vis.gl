@@ -48,6 +48,7 @@ test('reports missing pages and ignores code, external links and clean URLs', as
   const directory = await makeOutput(t, {
     'math.gl/docs.md': [
       '[page](https://vis.gl/math.gl/docs/a#top) [folder](https://vis.gl/math.gl/)',
+      '[page with a slash](https://vis.gl/math.gl/docs/a/)',
       '[missing](https://vis.gl/math.gl/docs/b.md) [external](https://deck.gl/none)',
       '`[code](https://vis.gl/math.gl/c)`',
       '```',
