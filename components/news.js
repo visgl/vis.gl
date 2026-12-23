@@ -9,7 +9,7 @@ export default function News() {
     <main className="wrap page">
       <div className="page-intro">
         <h1>News and events</h1>
-        <p>Coverage, talks and meetups about the vis.gl frameworks.</p>
+        <p>Announcements, summits, talks and press about the vis.gl frameworks.</p>
       </div>
       <ul className="entries">
         {newsItems.map(({publication, date, title, url, image}) => (

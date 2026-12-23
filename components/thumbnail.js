@@ -5,6 +5,8 @@ const CONTAINED_IMAGES = new Set([
   '/images/frameworks/math.png',
   '/images/frameworks/mjolnir.svg',
   '/images/logos/visgl-icon.svg',
+  '/images/news/2019-05-urban-computing-foundation.webp',
+  '/images/news/2021-07-foursquare-ucf.webp',
   '/images/news/meetup.png',
   '/images/news/opevis-openjs-keynote.jpeg',
   '/images/news/madrid-summit-2022.png'
