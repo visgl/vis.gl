@@ -1,4 +1,74 @@
-- date: Apr 7, 2020
+- date: Nov 12, 2026
+  title: 'Local Analytics Doesn’t Need a Database Server'
+  blurb: 'Ilya Boyandin on the DuckDB blog: how working without a server led to SQLRooms, and how it pairs with deck.gl and kepler.gl.'
+  url: https://duckdb.org/2026/11/12/local-analytics-without-a-database-server
+  image: /images/blog/blog-2026-11-local-analytics.webp
+- date: Sep 9, 2026
+  title: 'Making deck.gl AI-Ready: What Seven Frontier Models Taught Us About Maps'
+  blurb: 'CARTO tests how well AI models write deck.gl maps, and proposes what would help them.'
+  url: https://carto.com/blog/making-deckgl-ai-ready/
+  image: /images/blog/blog-2026-09-deck-ai-ready.webp
+- date: Sep 5, 2026
+  title: 'deck.gl v9.4'
+  blurb: 'The planned final v9 release expands experimental WebGPU support and adds a MapLibre module.'
+  url: https://deck.gl/docs/whats-new#deckgl-v94
+  image: /images/blog/blog-2026-09-deck-v9-4.webp
+- date: Apr 13, 2026
+  title: 'deck.gl v9.3'
+  blurb: 'New popup, splitter and scrollbar widgets, along with updates to views, layers and base map modules.'
+  url: https://deck.gl/docs/whats-new#deckgl-v93
+  image: /images/blog/blog-2026-04-deck-v9-3.webp
+- date: Oct 7, 2025
+  title: 'deck.gl v9.2'
+  blurb: 'More widgets and an early preview of WebGPU rendering.'
+  url: https://deck.gl/docs/whats-new#deckgl-v92
+  image: /images/blog/blog-2025-10-deck-v9-2.webp
+- date: Jan 21, 2025
+  title: 'deck.gl v9.1'
+  blurb: 'Globe view works with MapLibre, widgets come to React, and the aggregation layers are upgraded.'
+  url: https://deck.gl/docs/whats-new#deckgl-v91
+  image: /images/blog/blog-2025-01-deck-v9-1.webp
+- date: Jan 14, 2025
+  title: 'Streamline the use of the Maps JavaScript API within your React applications'
+  blurb: 'A Google Maps Platform introduction to building with @vis.gl/react-google-maps.'
+  url: https://mapsplatform.google.com/resources/blog/streamline-the-use-of-the-maps-javascript-api-within-your-react-applications/
+  image: /images/blog/blog-2025-01-google-react-maps.webp
+- date: May 14, 2024
+  title: 'Google Maps Platform Graduates React Integration Library to 1.0'
+  blurb: '@vis.gl/react-google-maps leaves alpha, with open governance under vis.gl.'
+  url: https://mapsplatform.google.com/resources/blog/google-maps-platform-graduates-react-integration-library-to-1-0/
+  image: /images/blog/blog-2024-05-google-react-1-0.webp
+- date: Mar 29, 2024
+  title: 'What’s New in Lonboard'
+  blurb: 'Development Seed on updates to its Python map library, which renders with deck.gl.'
+  url: https://developmentseed.org/blog/2024-03-29-new-in-lonboard/
+  image: /images/blog/blog-2024-03-lonboard.webp
+- date: Mar 26, 2024
+  title: 'Announcing deck.gl v9: WebGPU ready and with TypeScript support'
+  blurb: 'CARTO introduces the release and its groundwork for WebGPU.'
+  url: https://www.carto.com/blog/announcing-deck-gl-v9-webgpu-ready-with-typescript-support/
+  image: /images/blog/blog-2024-03-carto-deck-v9.webp
+- date: Oct 23, 2023
+  title: 'Launching Lonboard'
+  blurb: 'Fast maps of large vector data in Jupyter, built on deck.gl and GeoArrow.'
+  url: https://developmentseed.org/blog/2023-10-23-lonboard/
+  image: /images/blog/blog-2023-10-lonboard.webp
+- date: Mar 9, 2023
+  title: 'deck.gl v8.9'
+  blurb: 'Collision filtering, terrain draping and a WMS layer.'
+  url: https://deck.gl/docs/whats-new#deckgl-v89
+  image: /images/blog/blog-2023-03-deck-v8-9.webp
+- date: Oct 12, 2021
+  title: 'deck.gl v8.6 now available with deeper Google Maps support'
+  blurb: 'deck.gl layers can be interleaved with the 3D content of Google’s vector maps.'
+  url: https://medium.com/vis-gl/deck-gl-v8-6-now-available-with-deeper-google-maps-support-b734719076a7
+  image: /images/blog/blog-2021-10-deck-v8-6.webp
+- date: Oct 14, 2020
+  title: 'CARTO for deck.gl: The Best Way to Develop Spatial Apps'
+  blurb: 'CARTO adds support for building apps with deck.gl.'
+  url: https://www.carto.com/blog/carto-now-available-for-deck-gl/
+  image: /images/blog/blog-2020-10-carto-for-deck.webp
+- date: Aug 7, 2020
   title: 'deck.gl 8.2 moves to Open Governance'
   blurb: The vis.gl frameworks suite is now under open governance through the Linux Foundation and the Urban Computing Foundation.
   url: https://medium.com/vis-gl/deck-gl-8-2-moves-to-open-governance-379f147c15bb
@@ -105,6 +175,11 @@
   blurb: A summary of luma.gl improvements and early roadmaps.
   url: https://medium.com/vis-gl/introducing-luma-gl-v4-0-54f4d87a08c8
   image: /images/blog/blog-2017-07-introducing-luma-v4.png
+- date: Jul 24, 2017
+  title: The Birth of a Visualization Framework Suite
+  blurb: vis.gl is a new suite of frameworks centered around deck.gl focused on big geospatial data visualization.
+  url: https://medium.com/vis-gl/the-birth-of-a-visualization-framework-suite-958049647e89
+  image: /images/blog/blog-2017-07-birth-of-a-vis-framework-suite.png
 - date: Apr 16, 2017
   title: Wind Map
   blurb: A showcase of using deck.gl for particle animations and vector field visualizations.
@@ -115,11 +190,6 @@
   blurb: An alternate use case for deck.gl.
   url: https://medium.com/vis-gl/rendering-a-minecraft-world-with-deck-gl-927b52c5c6db
   image: /images/blog/blog-2017-04-minecraft-with-deck.png
-- date: Jul 24, 2017
-  title: The Birth of a Visualization Framework Suite
-  blurb: vis.gl is a new suite of frameworks centered around deck.gl focused on big geospatial data visualization.
-  url: https://medium.com/vis-gl/the-birth-of-a-visualization-framework-suite-958049647e89
-  image: /images/blog/blog-2017-07-birth-of-a-vis-framework-suite.png
 - date: Apr 2, 2017
   title: Introducing deck.gl v4.0
   blurb: The second major public release of deck.gl brings a wide range of improvements.
