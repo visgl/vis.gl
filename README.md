@@ -38,15 +38,45 @@ copies the result to its mount path, for example `/math.gl`.
 
 #### Publishing project updates
 
-1. A change merges to the default branch of a project, such as math.gl.
-2. Within a day, Dependabot opens a pull request here that moves that project's pin
-   ([`.github/dependabot.yml`](.github/dependabot.yml)). Each project gets its own pull request, so one
-   that fails to build does not hold back the others.
-3. Netlify builds the whole site with the new pin and links a deploy preview.
-4. A maintainer checks the preview and merges. Netlify deploys the default branch.
+[`project-sites.json`](project-sites.json) says which branch each project's docs come from:
 
-To publish sooner, open **Insights > Dependency graph > Dependabot** and select **Check for updates**.
-To move a pin by hand, follow [`AGENTS.md`](AGENTS.md).
+- `npmPackage` follows the release branch of the latest version on npm, such as `5.0-release` for math.gl
+  5.0.7. Patches to older releases are ignored. The branch must include the latest release.
+- `branch` follows a fixed branch. Use it for a project without release branches or a stable release.
+
+[`update-project-docs.yml`](.github/workflows/update-project-docs.yml) then publishes them:
+
+1. A project starts the workflow when its docs change. It also runs once a day for all projects.
+2. The workflow opens a pull request that moves the project's pin, or updates the one that is open.
+3. Netlify builds the whole site with the new pin and links a deploy preview.
+4. If the build passes, GitHub merges the pull request and Netlify deploys it. If it fails, the pull
+   request stays open and the other projects are not affected.
+
+To publish sooner, run **Update project docs** from the Actions tab.
+
+To start the workflow from a project, add this file to its default branch and its latest release branch:
+
+```yaml
+name: Update vis.gl
+
+on:
+  push:
+    branches: [master, '*-release']
+    paths: ['docs/**', 'website/**']
+
+permissions: {}
+
+jobs:
+  update:
+    if: github.repository_owner == 'visgl'
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run update-project-docs.yml --repo visgl/vis.gl --field project=math.gl
+        env:
+          GH_TOKEN: ${{ secrets.VISGL_WEBSITE_TOKEN }}
+```
+
+`VISGL_WEBSITE_TOKEN` is a fine-grained token with only **Actions: Read and write** on `visgl/vis.gl`.
 
 #### Documentation for AI tools
 
