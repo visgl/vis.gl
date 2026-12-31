@@ -5,8 +5,9 @@ assembled into the main static export by `project-sites.json`.
 
 ### Moving a project pin
 
-Dependabot opens a pull request for each project when its default branch moves. Move a pin by hand only
-to publish sooner or to pin a specific commit:
+The "Update project docs" workflow moves pins by itself. See "Publishing project updates" in `README.md`.
+Move a pin by hand only to test a commit. The next run moves it back to the branch that
+`project-sites.json` names:
 
 - Update the upstream project first. Website or documentation changes belong in the upstream
   repository; this repository should only pin the resulting commit.

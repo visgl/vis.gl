@@ -1,0 +1,78 @@
+# Moves the project pins under `projects/` to the docs that vis.gl should publish, one pull request per
+# project. GitHub merges each one once its Netlify deploy preview passes.
+#
+# Projects start this workflow when their docs change. The daily run catches everything else, such as
+# a new version on npm.
+#
+# Needs two repository settings: "Allow auto-merge", and a required status check on `master` for
+# `netlify/visgl/deploy-preview`. Without them the pull request stays open and the job fails.
+name: Update project docs
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: A project name from project-sites.json. Leave empty for all of them.
+        type: string
+  schedule:
+    - cron: '23 13 * * *'
+
+permissions: {}
+
+jobs:
+  list:
+    if: github.repository == 'visgl/vis.gl' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      projects: ${{ steps.list.outputs.projects }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: list
+        env:
+          PROJECT: ${{ inputs.project }}
+        run: |
+          projects=$(jq -c --arg project "$PROJECT" \
+            '[.sites[].name | select($project == "" or . == $project)]' project-sites.json)
+          if [ "$projects" = "[]" ]; then
+            echo "::error::Unknown project: $PROJECT"
+            exit 1
+          fi
+          echo "projects=$projects" >> "$GITHUB_OUTPUT"
+
+  update:
+    needs: list
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.list.outputs.projects) }}
+    concurrency:
+      group: update-project-docs-${{ matrix.project }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PROJECT: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          package-manager-cache: false
+
+      - name: Find the docs to publish
+        id: find
+        run: node scripts/find-project-update.mjs "$PROJECT"
+
+      - name: Open or update the pull request
+        env:
+          BRANCH: ${{ steps.find.outputs.branch }}
+          COMMIT: ${{ steps.find.outputs.commit }}
+        run: bash scripts/open-project-update.sh

@@ -4,6 +4,7 @@
       "name": "math.gl",
       "description": "3D and geospatial math.",
       "mountPath": "/math.gl",
+      "npmPackage": "@math.gl/core",
       "source": "projects/math.gl/website/build",
       "robotsTxt": "User-agent: *\nDisallow: /\n",
       "build": [
@@ -32,6 +33,7 @@
       "name": "probe.gl",
       "description": "Logging, instrumentation, benchmarking and test utilities.",
       "mountPath": "/probe.gl",
+      "branch": "master",
       "source": "projects/probe.gl/website/build",
       "robotsTxt": "User-agent: *\nDisallow: /\n",
       "build": [
@@ -65,6 +67,7 @@
       "name": "deck.gl-community",
       "description": "Community layers, basemaps and add-ons for deck.gl.",
       "mountPath": "/deck.gl-community",
+      "npmPackage": "@deck.gl-community/layers",
       "source": "projects/deck.gl-community/website/build",
       "robotsTxt": "User-agent: *\nDisallow: /\n",
       "build": [
@@ -98,6 +101,7 @@
       "name": "tangram.gl",
       "description": "Tangram rendering and deck.gl basemap integration.",
       "mountPath": "/tangram.gl",
+      "branch": "master",
       "source": "projects/tangram.gl/website/build",
       "robotsTxt": "User-agent: *\nDisallow: /\n",
       "build": [
@@ -121,6 +125,7 @@
       "name": "react-map-gl",
       "description": "React components for Mapbox GL JS and MapLibre GL JS.",
       "mountPath": "/react-map-gl",
+      "npmPackage": "react-map-gl",
       "source": "projects/react-map-gl/website/build",
       "robotsTxt": "User-agent: *\nDisallow: /\n",
       "build": [
@@ -149,6 +154,7 @@
       "name": "dev-tools",
       "description": "Shared tools for building, testing and publishing vis.gl projects.",
       "mountPath": "/dev-tools",
+      "branch": "master",
       "source": "projects/dev-tools/website/build",
       "robotsTxt": "User-agent: *\nDisallow: /\n",
       "build": [
@@ -172,6 +178,7 @@
       "name": "react-google-maps",
       "description": "React components and hooks for the Google Maps JavaScript API.",
       "mountPath": "/react-google-maps",
+      "branch": "main",
       "source": "projects/react-google-maps/website/build",
       "robotsTxt": "User-agent: *\nDisallow: /\n",
       "build": [
@@ -202,6 +209,7 @@
       "name": "mjolnir.js",
       "description": "Gesture recognition for mouse, touch, keyboard and pointer events.",
       "mountPath": "/mjolnir.js",
+      "branch": "master",
       "source": "projects/mjolnir.js/website/build",
       "robotsTxt": "User-agent: *\nDisallow: /\n",
       "build": [
